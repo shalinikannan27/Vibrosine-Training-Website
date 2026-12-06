@@ -7,10 +7,13 @@ body {
   background: var(--paper);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  user-select: none;
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; }
+input, textarea, select, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
 button { color: inherit; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
@@ -43,4 +46,7 @@ p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media print {
+  body { display: none !important; }
 }

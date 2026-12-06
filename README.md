@@ -91,6 +91,10 @@ The enquiry form opens WhatsApp with a prefilled message using the company conta
 
 The site uses a text wordmark and locally optimized photo and video assets.
 
+### Content protection
+
+The site disables ordinary page-text selection, context-menu access, image dragging, copy/cut actions outside form controls, common save/print shortcuts, browser printing, and video download/Picture-in-Picture controls. These are deterrents only: a website cannot prevent operating-system screenshots or guarantee that visitors cannot retrieve content that their browser has downloaded. Protecting confidential material requires keeping it off public pages or serving it through authenticated access.
+
 ### Real-phone QA checklist
 
 - Check the contact strip, sticky navigation, and menu drawer at narrow phone widths; verify close-on-link, Escape, and keyboard focus behavior.

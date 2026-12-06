@@ -54,7 +54,7 @@
 
   function videoElement(item, className = "video-player") {
     if (!item?.src || !item.poster) return "";
-    return `<video class="${escapeHtml(className)}" controls preload="none" playsinline poster="${escapeHtml(join(item.poster))}" aria-label="${escapeHtml(item.title)}"><source src="${escapeHtml(join(item.src))}" type="video/mp4">Your browser does not support embedded video.</video>`;
+    return `<video class="${escapeHtml(className)}" controls controlsList="nodownload" disablePictureInPicture preload="none" playsinline poster="${escapeHtml(join(item.poster))}" aria-label="${escapeHtml(item.title)}"><source src="${escapeHtml(join(item.src))}" type="video/mp4">Your browser does not support embedded video.</video>`;
   }
 
   function ensureLightbox() {

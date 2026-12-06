@@ -1,3 +1,28 @@
+const isEditableTarget = (target) => target instanceof Element
+  && Boolean(target.closest("input, textarea, select, [contenteditable='true']"));
+
+document.addEventListener("contextmenu", (event) => {
+  if (!isEditableTarget(event.target)) event.preventDefault();
+});
+
+document.addEventListener("dragstart", (event) => {
+  if (!isEditableTarget(event.target)) event.preventDefault();
+});
+
+for (const eventName of ["copy", "cut"]) {
+  document.addEventListener(eventName, (event) => {
+    if (!isEditableTarget(event.target)) event.preventDefault();
+  });
+}
+
+document.addEventListener("keydown", (event) => {
+  if (!(event.ctrlKey || event.metaKey)) return;
+  const key = event.key.toLowerCase();
+  if (key === "p" || key === "s" || ((key === "c" || key === "x") && !isEditableTarget(event.target))) {
+    event.preventDefault();
+  }
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   if (window.Vibrosine) Vibrosine.boot();
 });
