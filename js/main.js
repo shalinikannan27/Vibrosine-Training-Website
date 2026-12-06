@@ -23,6 +23,10 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.addEventListener("vibrosine:ready", () => {
+  if (location.hash === "#contact") {
+    requestAnimationFrame(() => document.getElementById("contact")?.scrollIntoView({ block: "start" }));
+  }
+
   const menuButton = document.getElementById("menu-btn");
   const menu = document.getElementById("nav-list");
   const backdrop = document.querySelector(".nav-backdrop");
