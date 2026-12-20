@@ -114,7 +114,6 @@
   function headerHTML(site) {
     const home = join("index.html");
     const contact = site.contact;
-    const enquiry = whatsappHref(contact.whatsapp, "Hello Vibrosine, I would like to make an enquiry.");
     const currentQuery = new URLSearchParams(location.search).get("q") || "";
     const trainingLinks = [
       `<li><a href="${join("courses/index.html")}">All training courses</a></li>`,
@@ -144,7 +143,7 @@
         <li><a href="${join("gallery/index.html")}">Gallery</a></li>
         <li><a href="${home}#contact">Contact</a></li>
         <li class="nav-search-item"><form class="nav-search" role="search" action="${home}#site-search" method="get"><label class="sr-only" for="nav-search-input">Search courses</label><input id="nav-search-input" type="search" name="q" value="${escapeHtml(currentQuery)}" placeholder="Search courses"><button type="submit" aria-label="Search">⌕</button></form></li>
-        <li class="nav-cta-wrap"><a class="btn btn-primary nav-cta" href="${escapeHtml(enquiry)}" target="_blank" rel="noopener">Enquire now</a></li>
+        <li class="nav-cta-wrap"><a class="btn btn-primary nav-cta" href="${home}#contact">Enquire now</a></li>
       </ul></nav>
     </div></div>
     <button class="nav-backdrop" type="button" aria-label="Close menu" hidden></button>`;
