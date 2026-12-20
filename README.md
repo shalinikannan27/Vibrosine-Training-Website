@@ -16,7 +16,7 @@ Then open http://localhost:8080
 | --- | --- |
 | Course titles, summaries, overviews and topics | `data/courses.json` |
 | Consultancy and annual maintenance contract summaries and descriptions | `data/services.json` |
-| Past training sessions and their dates | `data/schedule.json` |
+| Upcoming and past training sessions and their dates | `data/schedule.json` |
 | Photo inventory, captions and placements | `data/media.json` |
 | Video titles, source files, posters and placements | `data/videos.json` |
 | Company name, tagline, hero text, welcome story, help, instructor bio and photo, contact address, phone, email and WhatsApp | `data/site.json` |
@@ -42,12 +42,13 @@ Only publish course information supported by the supplied company materials.
 
 Add service entries to `services` in `data/services.json` with an `id`, `title`, `summary` and `description`.
 
-### Adding a past training session
+### Adding a training session
 
-Add an object under `past` in `data/schedule.json`:
+Add an object under `upcoming` or `past` in `data/schedule.json`:
 
-- `title` — the course/session name as recorded in the source spreadsheet
+- `title` — the course/session name
 - `startDate` and `endDate` — use ISO dates (`YYYY-MM-DD`)
+- `location` and `mode` — optional; include only when known
 
 Do not include attendee names or contact details in schedule data.
 
@@ -63,7 +64,7 @@ vibrosine/
   courses/index.html         Full course listing (cards from courses.json)
   courses/course.html        One reusable detail page (?id=)
   services/index.html        Service cards (from services.json)
-  schedule/index.html        Training sessions
+  schedule/index.html         Upcoming training calendar and past sessions
   gallery/index.html
   videos/index.html
   resources/index.html     Redirects to the videos page
@@ -99,6 +100,7 @@ The site disables ordinary page-text selection, context-menu access, image dragg
 
 - Check the contact strip, sticky navigation, and menu drawer at narrow phone widths; verify close-on-link, Escape, and keyboard focus behavior.
 - Check the course category filters and search on both the home and course pages.
+- Check the upcoming training dates, poster, and enquiry link on the sessions page.
 - Open each course and service enquiry link and verify it leads to the contact form with the enquiry prefilled.
 - Open a gallery image and close the lightbox using its button, the backdrop, and Escape.
 - Confirm each local MP4 plays and displays its poster before playback.

@@ -14,6 +14,16 @@ body[data-page="home"] .hero {
   background-size: cover;
   background-repeat: no-repeat;
 }
+.home-upcoming-banner { padding: .9rem 0; border-bottom: 1px solid #f1d5c1; background: linear-gradient(100deg, #fff0e5, #fffaf6); }
+.home-upcoming-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.home-upcoming-copy { min-width: 0; }
+.home-upcoming-banner .eyebrow { margin-bottom: .25rem; }
+.home-upcoming-banner h2 { margin-bottom: .35rem; color: var(--navy); font-size: clamp(1.1rem, 2vw, 1.45rem); }
+.home-upcoming-dates { margin: 0; color: var(--ink); font-size: .92rem; }
+.home-upcoming-banner .btn { flex: 0 0 auto; }
+.home-poster-section { padding: clamp(2rem, 4vw, 3.5rem) 0; }
+.home-poster { max-width: 960px; margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+.home-poster img { display: block; width: 100%; height: auto; }
 body[data-page="home"] .hero::after { opacity: 0; }
 body[data-page="home"] .hero-layout { grid-template-columns: minmax(0, 1fr); }
 body[data-page="home"] .hero-copy { max-width: 780px; }
@@ -89,6 +99,12 @@ body[data-page="home"] .hero .search-status:not(:empty) { max-width: fit-content
 .session-title { font: 700 1rem/1.4 var(--sans); color: var(--navy); }
 .session-meta { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .45rem; color: var(--ink); font-size: .84rem; }
 .session-meta strong { color: var(--navy); }
+.schedule-upcoming { padding: clamp(2.8rem, 5vw, 4.7rem) 0; }
+.schedule-upcoming-layout { display: grid; align-items: start; gap: 1.75rem; }
+.training-poster { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+.training-poster img { display: block; width: 100%; height: auto; }
+.training-poster figcaption { padding: .7rem .85rem; font-size: .9rem; }
+.training-poster a { color: var(--teal); font-weight: 700; }
 .market-section { background: linear-gradient(115deg, #e6f0ef, #f8faf8); }
 .market-content { max-width: 850px; }
 .market-content .lead { margin: .8rem 0; }
@@ -182,6 +198,7 @@ body[data-page="home"] .hero .search-status:not(:empty) { max-width: fit-content
 
 @media (min-width: 960px) {
   .hero-layout { grid-template-columns: 1.05fr .95fr; }
+  .schedule-upcoming-layout { grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); }
   .story-layout { grid-template-columns: minmax(0, 1fr) minmax(220px, .75fr); }
   .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   .trainer-card { grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
@@ -200,6 +217,7 @@ body[data-page="home"] .hero .search-status:not(:empty) { max-width: fit-content
   .contact-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 }
 @media (max-width: 759px) {
+  .home-upcoming-inner { align-items: flex-start; flex-direction: column; }
   .hero-layout { gap: 2rem; }
   body[data-page="home"] .hero {
     background-image: linear-gradient(rgba(5,24,36,.58), rgba(5,24,36,.58)), url("../assets/media/images/photo-19-800w.webp");

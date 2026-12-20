@@ -317,15 +317,22 @@
       item.mode && !/to be confirmed/i.test(item.mode) ? `<span><strong>Format:</strong> ${escapeHtml(item.mode)}</span>` : "",
       item.location && !/to be confirmed/i.test(item.location) ? `<span><strong>Location:</strong> ${escapeHtml(item.location)}</span>` : ""
     ].filter(Boolean);
-    return `<li class="session-item"><time class="session-date" datetime="${escapeHtml(item.startDate)}">${escapeHtml(dateRange(item))}</time><article class="session-card"><h2 class="session-title">${escapeHtml(item.title)}</h2>${details.length ? `<p class="session-meta">${details.join("")}</p>` : ""}</article></li>`;
+    return `<li class="session-item"><time class="session-date" datetime="${escapeHtml(item.startDate)}">${escapeHtml(dateRange(item))}</time><article class="session-card"><h3 class="session-title">${escapeHtml(item.title)}</h3>${details.length ? `<p class="session-meta">${details.join("")}</p>` : ""}</article></li>`;
   }
 
   async function renderSchedule() {
     const past = document.getElementById("past");
+    const upcoming = document.querySelector("[data-bind='upcoming-sessions']");
     const recent = document.querySelector("[data-bind='recent-training']");
-    if (!past && !recent) return;
+    if (!past && !upcoming && !recent) return;
     const data = await loadJSON("schedule.json");
+    const upcomingSessions = [...(data.upcoming || [])].sort((a, b) => a.startDate.localeCompare(b.startDate));
     const sessions = [...(data.past || [])].sort((a, b) => b.startDate.localeCompare(a.startDate));
+    if (upcoming) {
+      upcoming.innerHTML = upcomingSessions.length
+        ? `<ol class="session-timeline" aria-label="Upcoming training sessions">${upcomingSessions.map(scheduleEntry).join("")}</ol>`
+        : `<p class="schedule-empty">No upcoming training sessions are scheduled yet.</p>`;
+    }
     if (past) {
       past.innerHTML = sessions.length
         ? `<ol class="session-timeline" aria-label="Past training sessions">${sessions.map(scheduleEntry).join("")}</ol>`
