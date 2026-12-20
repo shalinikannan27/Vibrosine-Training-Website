@@ -162,17 +162,14 @@
   }
 
   function floatHTML(contact) {
-    const href = whatsappHref(contact.whatsapp, "Hello Vibrosine, I would like to make an enquiry.");
-    return `<a href="${escapeHtml(contact.phoneHref)}">Call</a><a href="${escapeHtml(href)}" target="_blank" rel="noopener">WhatsApp</a>`;
+    return `<a href="${escapeHtml(contact.phoneHref)}">Call</a><a href="mailto:${escapeHtml(contact.email)}">Email</a>`;
   }
 
   function contactListHTML(contact) {
-    const enquiry = whatsappHref(contact.whatsapp, "Hello Vibrosine, I would like to make an enquiry.");
-    return `<li>Phone: <a href="${escapeHtml(contact.phoneHref)}">${escapeHtml(contact.phoneDisplay)}</a></li>
-      <li>Email: <a href="mailto:${escapeHtml(contact.email)}">${escapeHtml(contact.email)}</a></li>
-    <li>LinkedIn: <a href="${escapeHtml(contact.linkedin)}" target="_blank" rel="noopener noreferrer">Vibrosine Training and Consultancy Services</a></li>
-    <li>WhatsApp: <a href="${escapeHtml(enquiry)}" target="_blank" rel="noopener">Chat with us</a></li>
-      <li class="contact-address">Address: ${escapeHtml(contact.address)}</li>`;
+    return `<li><strong>Phone</strong><a href="${escapeHtml(contact.phoneHref)}">${escapeHtml(contact.phoneDisplay)}</a></li>
+      <li><strong>Email</strong><a href="mailto:${escapeHtml(contact.email)}">${escapeHtml(contact.email)}</a></li>
+      <li><strong>LinkedIn</strong><a href="${escapeHtml(contact.linkedin)}" target="_blank" rel="noopener noreferrer">Vibrosine Training and Consultancy Services</a></li>
+      <li><strong>Address</strong><span class="contact-address">${escapeHtml(contact.address)}</span></li>`;
   }
 
   function pillarMarkup(title, summary, href, linkLabel) {
@@ -205,8 +202,6 @@
     if (instructorPhoto) {
       instructorPhoto.innerHTML = `<img src="${escapeHtml(join(site.instructor.image))}" alt="Mr. Srinivasa Raghavan Balaji" width="1400" height="707" loading="lazy" decoding="async">`;
     }
-    const enquiryForm = document.querySelector("[data-whatsapp-enquiry]");
-    if (enquiryForm instanceof HTMLFormElement) enquiryForm.action = site.contact.whatsapp;
     const setText = (selector, value) => {
       const element = document.querySelector(selector);
       if (element && value) element.textContent = value;

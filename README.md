@@ -59,7 +59,7 @@ Optimized photos, video files and posters are stored under `assets/media/` and i
 
 ```
 vibrosine/
-  index.html                 Home, about, services, training, instructor and WhatsApp enquiry form
+  index.html                 Home, about, services, training, instructor and contact details
   courses/index.html         Full course listing (cards from courses.json)
   courses/course.html        One reusable detail page (?id=)
   services/index.html        Service cards (from services.json)
@@ -68,7 +68,7 @@ vibrosine/
   videos/index.html
   resources/index.html     Redirects to the videos page
   css/                       tokens.css, base.css, components.css, pages.css
-  js/main.js                 Menu and WhatsApp enquiry form
+  js/main.js                 Menu and page interactions
   js/render.js               Loads JSON and builds cards
   data/                      JSON content
   assets/media/images|videos
@@ -87,7 +87,7 @@ Colours and fonts are CSS variables in `css/tokens.css`.
 4. Deploy the site and check that all static pages and JSON data load correctly.
 5. To use a custom domain later, open **Domain management → Add a domain**, enter the domain you own, then follow Netlify’s DNS instructions at your registrar and wait for HTTPS provisioning.
 
-The enquiry form opens WhatsApp with a prefilled message using the company contact number. Verify the form and direct WhatsApp links on the deployed site.
+The homepage enquiry links lead to the contact details section. Verify the phone and email links on the deployed site.
 
 The site uses a text wordmark and locally optimized photo and video assets.
 
@@ -102,8 +102,8 @@ The site disables ordinary page-text selection, context-menu access, image dragg
 - Open each course and service enquiry link and verify the WhatsApp message is prefilled.
 - Open a gallery image and close the lightbox using its button, the backdrop, and Escape.
 - Confirm each local MP4 plays and displays its poster before playback.
-- Submit a test enquiry and verify the entered details appear in the WhatsApp message before sending.
-- Verify the phone and WhatsApp links open the expected apps and that no content is clipped by the floating contact bar.
+- Verify the homepage enquiry links open the contact details section.
+- Verify the phone and email quick-contact links open the expected apps and that no content is clipped by the floating contact bar.
 - Run Lighthouse on mobile and check contrast, keyboard focus, image loading, and reduced-motion behavior.
 
 ## Search and page metadata

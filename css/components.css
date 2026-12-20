@@ -104,7 +104,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--teal); outline: 
 footer { padding: 2.2rem 0 6rem; background: linear-gradient(110deg, #082f48, #104c60); color: #e2eef0; }
 .float { position: fixed; right: 0; bottom: 0; left: 0; z-index: 40; display: flex; padding-bottom: env(safe-area-inset-bottom); background: var(--navy); box-shadow: 0 -7px 25px rgba(8,47,72,.18); }
 .float a { display: flex; flex: 1; min-height: 54px; align-items: center; justify-content: center; color: #fff; font-weight: 700; text-decoration: none; }
-.float a + a { background: #148451; }
+.float a + a { background: #126b70; }
 .float a:hover { filter: brightness(1.1); }
 .text-link { display: inline-block; margin-top: 1.25rem; color: var(--teal); font-weight: 700; text-decoration: none; }
 

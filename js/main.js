@@ -103,43 +103,6 @@ document.addEventListener("vibrosine:ready", () => {
     });
   }
 
-  const courseSelect = document.querySelector("select[name='course']");
-  if (courseSelect) {
-    const requestedCourse = new URLSearchParams(location.search).get("course");
-    if (requestedCourse) {
-      const match = [...courseSelect.options].find((option) => option.value === requestedCourse || option.textContent === requestedCourse);
-      if (match) courseSelect.value = match.value;
-    }
-  }
-
-  const enquiryForm = document.querySelector("[data-whatsapp-enquiry]");
-  if (enquiryForm instanceof HTMLFormElement) {
-    enquiryForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!enquiryForm.reportValidity()) return;
-
-      const values = new FormData(enquiryForm);
-      const name = String(values.get("name") || "").trim();
-      const phone = String(values.get("phone") || "").trim();
-      const email = String(values.get("email") || "").trim();
-      const course = String(values.get("course") || "").trim();
-      const message = String(values.get("message") || "").trim();
-      const lines = [
-        "Hello Vibrosine, I would like to make an enquiry.",
-        `Name: ${name}`,
-        `Phone: ${phone}`,
-        email ? `Email: ${email}` : "",
-        course ? `Course or service: ${course}` : "",
-        message ? `Message: ${message}` : ""
-      ].filter(Boolean);
-      const destination = new URL(enquiryForm.action);
-      destination.searchParams.set("text", lines.join("\n"));
-      const whatsappWindow = window.open(destination.toString(), "_blank");
-      if (whatsappWindow) whatsappWindow.opener = null;
-      else window.location.assign(destination.toString());
-    });
-  }
-
   const lightbox = document.querySelector("#gallery-lightbox");
   if (lightbox instanceof HTMLDialogElement) {
     const lightboxImage = lightbox.querySelector("img");

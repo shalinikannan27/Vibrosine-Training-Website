@@ -100,10 +100,12 @@ body[data-page="home"] .hero .search-status:not(:empty) { max-width: fit-content
 .course-grid > .card { scroll-snap-align: start; }
 .service-card .lead { margin-bottom: 0; }
 .contact-section { background: linear-gradient(130deg, #e9f1f0, #f7faf9); }
-.contact-layout { display: grid; align-items: start; gap: 2rem; }
+.contact-layout { display: grid; max-width: 760px; align-items: start; gap: 2rem; margin-inline: auto; }
 .contact-layout h2 { margin: .6rem 0; }
 .contact-layout .lead { margin: .9rem 0 1.3rem; }
-.contact-layout .contact-list li { padding: .4rem 0; }
+.contact-layout .contact-list li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: start; gap: .75rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.contact-layout .contact-list strong { color: var(--navy); }
+.contact-layout .contact-list a { overflow-wrap: anywhere; }
 .contact-list .contact-address { max-width: 55ch; overflow-wrap: anywhere; }
 .course-detail { max-width: 920px; }
 .course-detail > .media { margin: 1rem 0 1.4rem; }
@@ -178,7 +180,6 @@ body[data-page="home"] .hero .search-status:not(:empty) { max-width: fit-content
 @media (min-width: 960px) {
   .hero-layout { grid-template-columns: 1.05fr .95fr; }
   .story-layout { grid-template-columns: minmax(0, 1fr) minmax(220px, .75fr); }
-  .contact-layout { grid-template-columns: .9fr 1.1fr; gap: 4rem; }
   .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   .trainer-card { grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
   .home-video-card { grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr); }
@@ -187,7 +188,6 @@ body[data-page="home"] .hero .search-status:not(:empty) { max-width: fit-content
 }
 @media (min-width: 760px) and (max-width: 959px) {
   .hero-layout { grid-template-columns: 1.1fr .9fr; gap: 1.5rem; }
-  .contact-layout { grid-template-columns: 1fr 1fr; }
   .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 760px) {
