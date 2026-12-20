@@ -100,7 +100,10 @@ body[data-page="home"] .hero .search-status:not(:empty) { max-width: fit-content
 .course-grid > .card { scroll-snap-align: start; }
 .service-card .lead { margin-bottom: 0; }
 .contact-section { background: linear-gradient(130deg, #e9f1f0, #f7faf9); }
-.contact-layout { display: grid; max-width: 760px; align-items: start; gap: 2rem; margin-inline: auto; }
+.contact-layout { display: grid; max-width: 1100px; align-items: start; gap: 2rem; margin-inline: auto; }
+.contact-copy { min-width: 0; }
+.contact-form { min-width: 0; }
+.contact-form-note { margin: 0; color: var(--muted); font-size: .88rem; }
 .contact-layout h2 { margin: .6rem 0; }
 .contact-layout .lead { margin: .9rem 0 1.3rem; }
 .contact-layout .contact-list li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: start; gap: .75rem; padding: .75rem 0; border-bottom: 1px solid var(--line); }
@@ -194,6 +197,7 @@ body[data-page="home"] .hero .search-status:not(:empty) { max-width: fit-content
   .facts ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 }
 @media (max-width: 759px) {
   .hero-layout { gap: 2rem; }

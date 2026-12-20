@@ -24,6 +24,14 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
+  const contactForm = document.querySelector("[data-contact-form]");
+  if (contactForm instanceof HTMLFormElement) {
+    const requestedEnquiry = new URLSearchParams(location.search).get("enquiry");
+    const messageField = contactForm.elements.namedItem("message");
+    if (requestedEnquiry && messageField instanceof HTMLTextAreaElement) {
+      messageField.value = requestedEnquiry;
+    }
+  }
   if (window.Vibrosine) Vibrosine.boot();
 });
 

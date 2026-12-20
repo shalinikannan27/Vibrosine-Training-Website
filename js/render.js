@@ -68,6 +68,13 @@
     return url.toString();
   }
 
+  function contactFormHref(enquiry) {
+    const url = new URL(join("index.html"), location.href);
+    if (enquiry) url.searchParams.set("enquiry", enquiry);
+    url.hash = "contact";
+    return url.toString();
+  }
+
   function courseLevel(course) {
     const title = `${course.title} ${course.summary}`;
     if (/category\s*i\b/i.test(title)) return "Category I";
@@ -77,11 +84,11 @@
     return "";
   }
 
-  function courseCard(course, contact, hiddenByDefault = false) {
+  function courseCard(course, hiddenByDefault = false) {
     const level = courseLevel(course);
     const coursePhoto = mediaBySource(course.image);
     const detailHref = `${join("courses/course.html")}?id=${encodeURIComponent(course.id)}`;
-    const enquireHref = whatsappHref(contact.whatsapp, `Hello Vibrosine, I would like to enquire about ${course.title}.`);
+    const enquireHref = contactFormHref(`I would like to enquire about the course: ${course.title}`);
     const topics = (course.topics || []).slice(0, 3).map((topic) => `<li>${escapeHtml(topic)}</li>`).join("");
     const searchText = [course.title, course.summary, ...(course.topics || []), level].join(" ");
     return `<article class="card course-card searchable-card"${hiddenByDefault ? " hidden" : ""} data-search-default-hidden="${hiddenByDefault}" data-search-text="${escapeHtml(searchText.toLowerCase())}" data-course-level="${escapeHtml(level || "other")}">
@@ -93,20 +100,20 @@
         ${topics ? `<ul class="topics">${topics}</ul>` : ""}
         <div class="card-actions">
           <a class="btn btn-secondary" href="${detailHref}">View course</a>
-          <a class="btn btn-primary" href="${escapeHtml(enquireHref)}" target="_blank" rel="noopener">Enquire</a>
+          <a class="btn btn-primary" href="${escapeHtml(enquireHref)}">Enquire</a>
         </div>
       </div>
     </article>`;
   }
 
-  function serviceCard(service, contact) {
-    const enquireHref = whatsappHref(contact.whatsapp, `Hello Vibrosine, I would like to enquire about ${service.title}.`);
+  function serviceCard(service) {
+    const enquireHref = contactFormHref(`I would like to enquire about: ${service.title}`);
     return `<article class="card service-card" id="${escapeHtml(service.id)}">
       <div class="body">
         <h3>${escapeHtml(service.title)}</h3>
         <p class="lead">${escapeHtml(service.summary)}</p>
         <p>${escapeHtml(service.description)}</p>
-        <a class="btn btn-primary" href="${escapeHtml(enquireHref)}" target="_blank" rel="noopener">Enquire <span aria-hidden="true">→</span></a>
+        <a class="btn btn-primary" href="${escapeHtml(enquireHref)}">Enquire <span aria-hidden="true">→</span></a>
       </div>
     </article>`;
   }
@@ -198,6 +205,30 @@
     if (float) float.innerHTML = floatHTML(site.contact);
     const contactList = document.querySelector("[data-bind='contact-list']");
     if (contactList) contactList.innerHTML = contactListHTML(site.contact);
+    const contactForm = document.querySelector("[data-contact-form]");
+    if (contactForm instanceof HTMLFormElement) {
+      contactForm.action = site.contact.whatsapp;
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(contactForm);
+        const name = String(formData.get("name") || "").trim();
+        const phone = String(formData.get("phone") || "").trim();
+        const email = String(formData.get("email") || "").trim();
+        const message = String(formData.get("message") || "").trim();
+        const whatsappMessage = [
+          "Hello Vibrosine, I would like to make an enquiry.",
+          `Name: ${name}`,
+          `Phone: ${phone}`,
+          email ? `Email: ${email}` : "",
+          `Enquiry: ${message}`
+        ].filter(Boolean).join("\n");
+        location.assign(whatsappHref(site.contact.whatsapp, whatsappMessage));
+      });
+      const submitButton = contactForm.querySelector("button[type='submit']");
+      if (submitButton instanceof HTMLButtonElement) submitButton.disabled = false;
+      const status = document.querySelector("[data-contact-form-status]");
+      if (status) status.textContent = "WhatsApp will open with your message ready. Tap Send there to submit your enquiry.";
+    }
     const instructorPhoto = document.querySelector("[data-bind='instructor-photo']");
     if (instructorPhoto) {
       instructorPhoto.innerHTML = `<img src="${escapeHtml(join(site.instructor.image))}" alt="Mr. Srinivasa Raghavan Balaji" width="1400" height="707" loading="lazy" decoding="async">`;
@@ -237,23 +268,23 @@
     }
   }
 
-  async function renderCourses(contact) {
+  async function renderCourses() {
     const hosts = document.querySelectorAll("[data-bind='courses']");
     if (!hosts.length) return;
     const data = await loadJSON("courses.json");
     for (const host of hosts) {
       const homeLimit = Number(host.dataset.homeLimit);
       host.innerHTML = data.courses.map((course, index) =>
-        courseCard(course, contact, Number.isInteger(homeLimit) && homeLimit > 0 && index >= homeLimit)
+        courseCard(course, Number.isInteger(homeLimit) && homeLimit > 0 && index >= homeLimit)
       ).join("");
     }
   }
 
-  async function renderServices(contact) {
+  async function renderServices() {
     const host = document.querySelector("[data-bind='services']");
     if (!host) return;
     const data = await loadJSON("services.json");
-    host.innerHTML = data.services.map((service) => serviceCard(service, contact)).join("");
+    host.innerHTML = data.services.map((service) => serviceCard(service)).join("");
   }
 
   async function fillCourseSelect() {
@@ -341,7 +372,7 @@
     }
   }
 
-  async function renderCourseDetail(contact) {
+  async function renderCourseDetail() {
     const host = document.querySelector("[data-bind='course-detail']");
     if (!host) return;
     const id = new URLSearchParams(location.search).get("id");
@@ -370,7 +401,6 @@
     };
     const schemaElement = document.querySelector("#course-schema");
     if (schemaElement) schemaElement.textContent = JSON.stringify(schema);
-    const enquiry = whatsappHref(contact.whatsapp, `Hello Vibrosine, I would like to enquire about ${course.title}.`);
     const courseImage = photo ? mediaFigure(photo, "course-main-image") : "";
     host.innerHTML = `<p class="crumb"><a href="${join("courses/index.html")}">Courses</a> / ${escapeHtml(course.title)}</p>
       ${courseImage}${level ? `<span class="tag level-badge">${escapeHtml(level)}</span>` : ""}
@@ -380,7 +410,7 @@
       ${topics ? `<div class="course-block"><h2>Topics</h2><ul class="topics">${topics}</ul></div>` : ""}
       ${receives ? `<div class="course-block"><h2>What participants receive</h2><ul class="topics">${receives}</ul></div>` : ""}
       ${video ? `<div class="course-block course-video"><h2>See it in action</h2>${videoElement(video)}<p>${escapeHtml(video.title)}</p></div>` : ""}
-      <a class="btn btn-primary" href="${escapeHtml(enquiry)}" target="_blank" rel="noopener">Enquire about this course</a>`;
+      <a class="btn btn-primary" href="${escapeHtml(contactFormHref(`I would like to enquire about the course: ${course.title}`))}">Enquire about this course</a>`;
   }
 
   async function boot() {
@@ -394,16 +424,18 @@
       videoCatalog = videoData;
       await fillSiteChrome(site);
       await Promise.all([
-        renderCourses(site.contact),
-        renderServices(site.contact),
+        renderCourses(),
+        renderServices(),
         fillCourseSelect(),
         renderSchedule(),
         Promise.resolve(renderGallery()),
         renderVideos(),
-        renderCourseDetail(site.contact)
+        renderCourseDetail()
       ]);
     } catch (error) {
       console.error("Vibrosine page content could not be rendered.", error);
+      const contactFormStatus = document.querySelector("[data-contact-form-status]");
+      if (contactFormStatus) contactFormStatus.textContent = "The enquiry form could not be loaded. Please contact us by phone or email.";
     } finally {
       document.dispatchEvent(new CustomEvent("vibrosine:ready"));
     }

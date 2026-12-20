@@ -87,7 +87,7 @@ Colours and fonts are CSS variables in `css/tokens.css`.
 4. Deploy the site and check that all static pages and JSON data load correctly.
 5. To use a custom domain later, open **Domain management → Add a domain**, enter the domain you own, then follow Netlify’s DNS instructions at your registrar and wait for HTTPS provisioning.
 
-The homepage enquiry links lead to the contact details section. Verify the phone and email links on the deployed site.
+Enquiry buttons lead to the homepage contact form. Submitting the form opens WhatsApp with the visitor's details and enquiry ready to send. Verify the form and phone and email links on the deployed site.
 
 The site uses a text wordmark and locally optimized photo and video assets.
 
@@ -99,10 +99,10 @@ The site disables ordinary page-text selection, context-menu access, image dragg
 
 - Check the contact strip, sticky navigation, and menu drawer at narrow phone widths; verify close-on-link, Escape, and keyboard focus behavior.
 - Check the course category filters and search on both the home and course pages.
-- Open each course and service enquiry link and verify the WhatsApp message is prefilled.
+- Open each course and service enquiry link and verify it leads to the contact form with the enquiry prefilled.
 - Open a gallery image and close the lightbox using its button, the backdrop, and Escape.
 - Confirm each local MP4 plays and displays its poster before playback.
-- Verify the homepage enquiry links open the contact details section.
+- Submit the contact form and verify WhatsApp opens with the entered details and enquiry prefilled.
 - Verify the phone and email quick-contact links open the expected apps and that no content is clipped by the floating contact bar.
 - Run Lighthouse on mobile and check contrast, keyboard focus, image loading, and reduced-motion behavior.
 
